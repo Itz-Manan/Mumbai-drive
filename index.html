@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Mumbai Drive</title>
+<meta name="claude:search" content="Mumbai Drive is a 3D browser driving game. Drive a black-and-yellow taxi or auto-rickshaw along Marine Drive, through Nariman Point to the Gateway of India, in traffic, with keyboard or touch controls.">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" hidden>
+  <div id="info"><b id="speed">0</b> km/h &nbsp; Gear <b id="gear">N</b><br>Condition <span id="cond">100</span>%<br><span id="nav"></span></div>
+  <canvas id="map" width="150" height="190"></canvas>
+  <div id="top">
+    <button data-tap="horn">Horn</button><button data-tap="camera">Camera</button><button data-tap="lights">Lights</button><button data-tap="left">⇦</button><button data-tap="right">⇨</button><button data-tap="time">Time</button><button data-tap="pause">Pause</button>
+  </div>
+  <div id="steer"><button data-hold="a" aria-label="Steer left">◀</button><button data-hold="d" aria-label="Steer right">▶</button></div>
+  <div id="pedals"><button data-hold="hand">Hand<br>brake</button><button data-hold="s">Brake<br>Reverse</button><button data-hold="w">Go</button></div>
+</div>
+<div id="menu" class="screen">
+  <h1>Mumbai Drive</h1>
+  <p>Marine Drive to the Gateway of India</p>
+  <button data-car="taxi">Drive the taxi</button>
+  <button data-car="auto">Drive the auto</button>
+  <button class="alt" data-set="quality">Graphics</button>
+  <button class="alt" data-set="mute">Sound</button>
+  <small>WASD drive, Space handbrake, H horn, C camera, L lights, Q/E indicators, N time of day, Esc pause</small>
+</div>
+<div id="pause" class="screen" hidden>
+  <h1>Paused</h1>
+  <button data-act="resume">Resume</button>
+  <button data-act="restart">Restart</button>
+  <button class="alt" data-set="quality">Graphics</button>
+  <button class="alt" data-set="mute">Sound</button>
+  <button class="alt" data-act="menu">Main menu</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="world.js"></script>
+<script src="vehicles.js"></script>
+<script src="traffic.js"></script>
+<script src="controls.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
